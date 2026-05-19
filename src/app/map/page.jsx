@@ -6,7 +6,7 @@ import { Plane, ChevronLeft, Radio, Settings, Activity, Target } from "lucide-re
 import Link from 'next/link';
 
 // Calculated coordinate mapping for a professional Mercator/Robinson projection (1000x500)
-const airportCoords: Record<string, { x: number, y: number }> = {
+const airportCoords = {
   'JFK': { x: 295, y: 137 },
   'LAX': { x: 171, y: 155 },
   'LHR': { x: 498, y: 107 },
@@ -23,24 +23,13 @@ const airportCoords: Record<string, { x: number, y: number }> = {
   'FRA': { x: 515, y: 105 },
 };
 
-interface FlightData {
-  id: string;
-  flightNumber: string;
-  airline: string;
-  startLocation: { code: string; city: string };
-  endLocation: { code: string; city: string };
-  startTime: string;
-  endTime: string;
-  status: string;
-}
-
 export default function MapPage() {
-  const [flights, setFlights] = useState<FlightData[]>([]);
-  const [hoveredFlight, setHoveredFlight] = useState<FlightData | null>(null);
+  const [flights, setFlights] = useState([]);
+  const [hoveredFlight, setHoveredFlight] = useState(null);
 
   useEffect(() => {
     const fetchAllFlights = () => {
-      const mockSignals: FlightData[] = [
+      const mockSignals = [
         { id: '1', flightNumber: 'AA123', airline: 'American Airlines', startLocation: { code: 'JFK', city: 'New York' }, endLocation: { code: 'LAX', city: 'Los Angeles' }, startTime: '2026-03-19T08:00:00', endTime: '2026-03-19T10:30:00', status: 'Departed' },
         { id: '2', flightNumber: 'UA789', airline: 'United Airlines', startLocation: { code: 'ORD', city: 'Chicago' }, endLocation: { code: 'LHR', city: 'London' }, startTime: '2026-03-19T10:00:00', endTime: '2026-03-19T21:00:00', status: 'On Time' },
         { id: '3', flightNumber: 'AI101', airline: 'Air India', startLocation: { code: 'DEL', city: 'Delhi' }, endLocation: { code: 'LHR', city: 'London' }, startTime: '2026-03-18T22:30:00', endTime: '2026-03-19T05:45:00', status: 'Arrived' },

@@ -3,12 +3,11 @@
 import React, { useState, useEffect } from 'react';
 import { Search, PlaneIcon, Loader2, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flight } from '@/app/api/flights/route';
 import FlightCard from './FlightCard';
 
 export default function FlightSearch() {
   const [query, setQuery] = useState('');
-  const [flights, setFlights] = useState<Flight[]>([]);
+  const [flights, setFlights] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
 

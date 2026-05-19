@@ -2,15 +2,10 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Plane, Calendar, Clock, MapPin, Globe } from 'lucide-react';
-import { Flight } from '@/app/api/flights/route';
+import { Plane, Calendar, Clock, MapPin } from 'lucide-react';
 
-interface FlightCardProps {
-  flight: Flight;
-}
-
-export default function FlightCard({ flight }: FlightCardProps) {
-  const formatDate = (dateStr: string) => {
+export default function FlightCard({ flight }) {
+  const formatDate = (dateStr) => {
     return new Date(dateStr).toLocaleDateString('en-US', {
       weekday: 'short',
       month: 'short',
@@ -18,7 +13,7 @@ export default function FlightCard({ flight }: FlightCardProps) {
     });
   };
 
-  const formatTime = (dateStr: string) => {
+  const formatTime = (dateStr) => {
     return new Date(dateStr).toLocaleTimeString('en-US', {
       hour: '2-digit',
       minute: '2-digit',

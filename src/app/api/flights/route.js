@@ -1,27 +1,6 @@
 import { NextResponse } from 'next/server';
 
-export interface Flight {
-  id: string;
-  flightNumber: string;
-  airline: string;
-  startTime: string;
-  endTime: string;
-  startLocation: {
-    city: string;
-    code: string;
-    airport: string;
-  };
-  endLocation: {
-    city: string;
-    code: string;
-    airport: string;
-  };
-  startTimezone: string;
-  endTimezone: string;
-  status: 'Scheduled' | 'On Time' | 'Delayed' | 'Departed' | 'Arrived';
-}
-
-const mockFlights: Flight[] = [
+const mockFlights = [
   {
     id: '1',
     flightNumber: 'AA123',
@@ -121,7 +100,7 @@ const airports = [
   { city: 'Frankfurt', code: 'FRA', airport: 'Frankfurt Airport', tz: 'CEST (UTC+2)' },
 ];
 
-const airlines: Record<string, string> = {
+const airlines = {
   'AA': 'American Airlines',
   'DL': 'Delta Air Lines',
   'UA': 'United Airlines',
@@ -135,7 +114,7 @@ const airlines: Record<string, string> = {
   'AF': 'Air France',
 };
 
-export async function GET(request: Request) {
+export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const flightNumber = searchParams.get('flightNumber')?.toUpperCase() || '';
 
@@ -153,7 +132,7 @@ export async function GET(request: Request) {
     const airlineName = airlines[prefix] || 'International Airways';
 
     // Simple hash function to make the flight details deterministic for the same number
-    const getHash = (str: string) => {
+    const getHash = (str) => {
       let hash = 0;
       for (let i = 0; i < str.length; i++) {
         hash = (hash << 5) - hash + str.charCodeAt(i);
@@ -175,7 +154,7 @@ export async function GET(request: Request) {
     const startTime = new Date(now.getTime() + (hash % 48) * 3600000);
     const endTime = new Date(startTime.getTime() + (2 + (hash % 12)) * 3600000);
 
-    const statuses: Flight['status'][] = ['On Time', 'Scheduled', 'Delayed', 'Departed'];
+    const statuses = ['On Time', 'Scheduled', 'Delayed', 'Departed'];
     const status = statuses[hash % statuses.length];
 
     results = [{
