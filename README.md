@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FLIGHTX 📡 — High-Fidelity Flight Tracking Dashboard
 
-## Getting Started
+FLIGHTX is a professional, high-fidelity real-time flight tracking dashboard designed for an immersive orbital feed experience. Built with a futuristic dark-mode grid aesthetic, it features search intercepts, interactive radar maps, and custom algorithmic flight path generators.
 
-First, run the development server:
+Developed as a showcase portfolio project to demonstrate advanced web engineering, sleek glassmorphism UI/UX design, and complex coordinate mapping techniques.
 
+---
+
+## 🚀 Key Features
+
+* **Real-Time Search Intercept**: Search-as-you-type search engine designed to scan frequencies and locate active flights, utilizing debounce timers to optimize server requests.
+* **Futuristic Interactive Live Map**: High-fidelity SVG coordinate mapping system portraying global radar sweeps with active flight indicators moving across hemispherical curves.
+* **Tactical Flight HUD**: Interactive HUD panels displaying detailed intercept stats (altitude, velocity, status, origin-to-destination routes).
+* **Deterministic Flight Generator**: A custom hashing algorithm that spawns unique but consistent flight patterns, timings, and routes for any custom flight code entered.
+* **Premium Glassmorphism Aesthetics**: Fully customized modern design system employing blurred backdrops, smooth gradient glow sweeps, and micro-interactions powered by custom animation timelines.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Framework** | **Next.js 16 (App Router)** | Modern React framework providing optimized page routing and fast api capabilities. |
+| **Library** | **React 19** | Stateful component lifecycle hooks, performance optimizations, and unified state rendering. |
+| **Styling** | **Tailwind CSS v4** | Highly custom color palette, layout utility tokens, and modern flex/grid setups. |
+| **Animations** | **Framer Motion v12** | Ultra-smooth page transitions, staggering hero items, interactive hover expansions, and exit-entry sweeps. |
+| **Icons** | **Lucide React** | Sleek, minimalist vector graphics matching the dashboard's military/aeronautical style. |
+
+---
+
+## 🧠 Core Software Engineering Skills Demonstrated
+
+### 1. Modern React & Server Architecture
+* Utilized **Next.js App Router** structure separating client-rendered dynamic modules (`use client`) from fast, server-optimized layouts.
+* Built modular, reusable components (`FlightCard`, `FlightSearch`) following clean code separation guidelines.
+* Crafted a Next.js server route handler (`GET /api/flights`) to process and filter queries on the server-side.
+
+### 2. Custom Algorithmic Generators
+* Developed a **Deterministic String-Hash Generator** in JavaScript:
+  ```javascript
+  const getHash = (str) => {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      hash = (hash << 5) - hash + str.charCodeAt(i);
+      hash |= 0;
+    }
+    return Math.abs(hash);
+  };
+  ```
+  This creates a consistent seed from any flight number, mapping it programmatically to coordinates, airlines, schedules, and times so that any flight looks highly realistic and remains stable every time it is searched!
+
+### 3. Advanced UI/UX & Micro-Animations
+* Engineered custom glassmorphism layers combining `backdrop-blur-3xl`, semi-transparent border offsets (`border-white/10`), and pulsing glow meshes.
+* Programmed synchronized animation timelines using Framer Motion's `staggerChildren` and layout-preserving `<AnimatePresence>` transitions.
+
+---
+
+## 💻 Getting Started
+
+### Prerequisites
+Make sure you have **Node.js** installed on your system.
+
+### Installation
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/sharmavihaan/FlightTracker.git
+   cd FlightTracker
+   ```
+2. Install the package dependencies:
+   ```bash
+   npm install
+   ```
+
+### Running Locally
+To launch the hot-reloading Next.js development server:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Open **[http://localhost:3000](http://localhost:3000)** in your browser to inspect the application in real-time.
+
+### Building for Production
+To generate a fully compiled, optimized static HTML and production JavaScript bundle:
+```bash
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛡️ License
+This project is open-source and available under the [MIT License](LICENSE).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 👤 Developer Profile
+* **Developer**: Vihaan Sharma
+* **Role**: High School Student & Builder
+* **Location**: India
+* **Interests**: Advanced Software Engineering, Frontend Arts, Interactive Web Designs
+* **Website**: [www.vihaansharma.com](http://www.vihaansharma.com)
