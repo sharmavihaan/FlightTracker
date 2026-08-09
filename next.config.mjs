@@ -1,8 +1,12 @@
 /** @type {import('next').NextConfig} */
+const isGithubPages = process.env.GH_PAGES === 'true';
+
 const nextConfig = {
   output: 'export',
-  basePath: '/FlightTracker',
-  assetPrefix: '/FlightTracker',
+  ...(isGithubPages ? {
+    basePath: '/FlightTracker',
+    assetPrefix: '/FlightTracker',
+  } : {}),
 };
 
 export default nextConfig;

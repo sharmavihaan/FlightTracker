@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "export": "next build && next export",
+    "export": "next build",
+    "export:gh": "cross-env GH_PAGES=true next build",
     "start": "next start",
-    "deploy:gh": "gh-pages -d out",
+    "deploy:gh": "npm run export:gh && gh-pages -d out",
     "lint": "eslint"
   },
   "dependencies": {
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "cross-env": "^7.0.3",
     "eslint": "^9",
     "eslint-config-next": "16.1.7",
     "gh-pages": "^5.0.0",
