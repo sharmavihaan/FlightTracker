@@ -1,0 +1,86 @@
+[
+  {
+    "id": "1",
+    "flightNumber": "AA123",
+    "airline": "American Airlines",
+    "startTime": "2026-03-18T08:00:00",
+    "endTime": "2026-03-18T10:30:00",
+    "startLocation": { "city": "New York", "code": "JFK", "airport": "John F. Kennedy" },
+    "endLocation": { "city": "Los Angeles", "code": "LAX", "airport": "Los Angeles International" },
+    "startTimezone": "EDT (UTC-4)",
+    "endTimezone": "PDT (UTC-7)",
+    "status": "On Time"
+  },
+  {
+    "id": "2",
+    "flightNumber": "DL456",
+    "airline": "Delta Air Lines",
+    "startTime": "2026-03-18T14:15:00",
+    "endTime": "2026-03-18T17:45:00",
+    "startLocation": { "city": "Atlanta", "code": "ATL", "airport": "Hartsfield-Jackson" },
+    "endLocation": { "city": "San Francisco", "code": "SFO", "airport": "San Francisco Intl" },
+    "startTimezone": "EDT (UTC-4)",
+    "endTimezone": "PDT (UTC-7)",
+    "status": "Scheduled"
+  },
+  {
+    "id": "3",
+    "flightNumber": "UA789",
+    "airline": "United Airlines",
+    "startTime": "2026-03-19T10:00:00",
+    "endTime": "2026-03-19T21:00:00",
+    "startLocation": { "city": "Chicago", "code": "ORD", "airport": "O'Hare International" },
+    "endLocation": { "city": "London", "code": "LHR", "airport": "Heathrow Airport" },
+    "startTimezone": "CDT (UTC-5)",
+    "endTimezone": "BST (UTC+1)",
+    "status": "On Time"
+  },
+  {
+    "id": "4",
+    "flightNumber": "BA101",
+    "airline": "British Airways",
+    "startTime": "2026-03-19T22:30:00",
+    "endTime": "2026-03-20T06:45:00",
+    "startLocation": { "city": "London", "code": "LHR", "airport": "Heathrow Airport" },
+    "endLocation": { "city": "Paris", "code": "CDG", "airport": "Charles de Gaulle" },
+    "startTimezone": "BST (UTC+1)",
+    "endTimezone": "CEST (UTC+2)",
+    "status": "Scheduled"
+  },
+  {
+    "id": "5",
+    "flightNumber": "AIC1802",
+    "airline": "Air India",
+    "startTime": "2026-03-20T18:30:00",
+    "endTime": "2026-03-21T02:45:00",
+    "startLocation": { "city": "Delhi", "code": "DEL", "airport": "Indira Gandhi International" },
+    "endLocation": { "city": "Mumbai", "code": "BOM", "airport": "Chhatrapati Shivaji Maharaj" },
+    "startTimezone": "IST (UTC+5.5)",
+    "endTimezone": "IST (UTC+5.5)",
+    "status": "On Time"
+  },
+  {
+    "id": "6",
+    "flightNumber": "AI101",
+    "airline": "Air India",
+    "startTime": "2026-03-18T22:30:00",
+    "endTime": "2026-03-19T05:45:00",
+    "startLocation": { "city": "Delhi", "code": "DEL", "airport": "Indira Gandhi International" },
+    "endLocation": { "city": "London", "code": "LHR", "airport": "Heathrow Airport" },
+    "startTimezone": "IST (UTC+5.5)",
+    "endTimezone": "BST (UTC+1)",
+    "status": "On Time"
+  },
+  {
+    "id": "7",
+    "flightNumber": "EK501",
+    "airline": "Emirates",
+    "startTime": "2026-03-19T04:30:00",
+    "endTime": "2026-03-19T08:15:00",
+    "startLocation": { "city": "Mumbai", "code": "BOM", "airport": "Chhatrapati Shivaji Maharaj" },
+    "endLocation": { "city": "Dubai", "code": "DXB", "airport": "Dubai International" },
+    "startTimezone": "IST (UTC+5.5)",
+    "endTimezone": "GST (UTC+4)",
+    "status": "Scheduled"
+  }
+]
