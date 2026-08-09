@@ -1,5 +1,9 @@
 # FLIGHTX 📡 — High-Fidelity Flight Tracking Dashboard
 
+[![GitHub Pages](https://github.com/sharmavihaan/FlightTracker/actions/workflows/deploy-gh-pages.yml/badge.svg)](https://github.com/sharmavihaan/FlightTracker/actions/workflows/deploy-gh-pages.yml)
+
+Live demo: [https://sharmavihaan.github.io/FlightTracker/](https://sharmavihaan.github.io/FlightTracker/)
+
 FLIGHTX is a professional, high-fidelity real-time flight tracking dashboard designed for an immersive orbital feed experience. Built with a futuristic dark-mode grid aesthetic, it features search intercepts, interactive radar maps, and custom algorithmic flight path generators.
 
 Developed as a showcase portfolio project to demonstrate advanced web engineering, sleek glassmorphism UI/UX design, and complex coordinate mapping techniques.
