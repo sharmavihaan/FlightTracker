@@ -97,3 +97,46 @@ This project is open-source and available under the [MIT License](LICENSE).
 * **Location**: India
 * **Interests**: Advanced Software Engineering, Frontend Arts, Interactive Web Designs
 * **Website**: [www.vihaansharma.com](http://www.vihaansharma.com)
+
+---
+
+## 📦 Running & Deploying
+
+**Run locally**
+
+1. Install Node.js (LTS) and npm if you don't have them.
+2. From the project root:
+```bash
+npm install
+npm run dev
+```
+Open http://localhost:3000
+
+**Deploy options**
+
+- Recommended: Deploy to a Next-aware host such as Vercel or Netlify (supports App Router + API routes). Connect your GitHub repo and deploy in minutes.
+- GitHub Pages: This repo includes a static-export fallback so the site can be exported and served as static files. Note: API routes will not run on GitHub Pages — the site falls back to `public/mock/flights.json` and a client-side generator for search.
+
+### Deploy to GitHub Pages (static export)
+
+1. Ensure `gh-pages` is installed (dev dependency is included in `package.json`).
+2. Build and export static files:
+```bash
+npm install
+npm run export
+```
+3. Publish the `out/` directory to GitHub Pages (this project includes a `deploy:gh` script that uses `gh-pages`):
+```bash
+npm run deploy:gh
+```
+4. In your GitHub repository settings → Pages, ensure the site is served from the `gh-pages` branch (default branch: `gh-pages`), and allow a minute for the site to appear.
+
+Notes:
+- Because this is a static export, server-only features (server components that require runtime, server-side API handlers) won't execute on GitHub Pages. The `FlightSearch` component falls back to `public/mock/flights.json` and a deterministic client generator to keep search usable.
+
+### Windows troubleshooting (common)
+
+- `npm` not found: install Node.js LTS from https://nodejs.org and ensure the installer adds Node to your PATH. Then open a new PowerShell window.
+- Permission or EACCES errors: run PowerShell as Administrator or use `--no-bin-links` if using WSL/remote setups.
+- If `npm run export` fails due to App Router features, consider deploying to Vercel or converting pages to static-safe implementations.
+

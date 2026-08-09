@@ -1,11 +1,13 @@
 {
-  "name": "temp-app",
+  "name": "flight-tracker-app",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "export": "next build && next export",
     "start": "next start",
+    "deploy:gh": "gh-pages -d out",
     "lint": "eslint"
   },
   "dependencies": {
@@ -20,5 +22,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.1.7",
     "tailwindcss": "^4"
+  ,
+    "gh-pages": "^5.0.0"
   }
 }

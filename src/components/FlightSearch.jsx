@@ -21,8 +21,93 @@ export default function FlightSearch() {
 
       setIsLoading(true);
       try {
-        const response = await fetch(`/api/flights?flightNumber=${query}`);
-        const data = await response.json();
+        let data = [];
+
+        // First try server API (works when running Next server)
+        try {
+          const res = await fetch(`/api/flights?flightNumber=${encodeURIComponent(query)}`);
+          if (res.ok) {
+            data = await res.json();
+          } else {
+            throw new Error('API returned non-ok');
+          }
+        } catch (apiErr) {
+          // Fallback to static mock JSON for static-exported sites (GitHub Pages)
+          try {
+            const fallback = await fetch('/mock/flights.json');
+            const mock = await fallback.json();
+
+            const q = query.toUpperCase();
+            // Exact matches first
+            const exact = mock.filter(f => f.flightNumber.toUpperCase() === q);
+            if (exact.length) {
+              data = exact;
+            } else {
+              // Partial matches
+              const partials = mock.filter(f => f.flightNumber.toUpperCase().includes(q));
+              if (partials.length) {
+                data = partials.slice(0, 5);
+              } else {
+                // Deterministic pseudorealistic generator (client-side)
+                const airportsList = [];
+                mock.forEach(f => {
+                  airportsList.push({ city: f.startLocation.city, code: f.startLocation.code, airport: f.startLocation.airport, tz: f.startTimezone || '' });
+                  airportsList.push({ city: f.endLocation.city, code: f.endLocation.code, airport: f.endLocation.airport, tz: f.endTimezone || '' });
+                });
+                const airports = Object.values(airportsList.reduce((acc, a) => { acc[a.code] = a; return acc; }, {}));
+
+                const airlines = {};
+                mock.forEach(f => {
+                  const prefix = f.flightNumber.match(/^[A-Z]+/)?.[0] || '';
+                  airlines[prefix] = f.airline;
+                });
+
+                const getHash = (str) => {
+                  let hash = 0;
+                  for (let i = 0; i < str.length; i++) {
+                    hash = (hash << 5) - hash + str.charCodeAt(i);
+                    hash |= 0;
+                  }
+                  return Math.abs(hash);
+                };
+
+                const flightNumber = q;
+                const hash = getHash(flightNumber);
+                const originIdx = hash % airports.length;
+                let destIdx = (hash + 7) % airports.length;
+                if (originIdx === destIdx) destIdx = (destIdx + 1) % airports.length;
+
+                const origin = airports[originIdx];
+                const destination = airports[destIdx];
+
+                const now = new Date();
+                const startTime = new Date(now.getTime() + (hash % 48) * 3600000);
+                const endTime = new Date(startTime.getTime() + (2 + (hash % 12)) * 3600000);
+
+                const statuses = ['On Time', 'Scheduled', 'Delayed', 'Departed'];
+                const status = statuses[hash % statuses.length];
+
+                const airlineName = airlines[flightNumber.match(/^[A-Z]+/)?.[0]] || 'International Airways';
+
+                data = [{
+                  id: `gen-${flightNumber}`,
+                  flightNumber: flightNumber,
+                  airline: airlineName,
+                  startTime: startTime.toISOString(),
+                  endTime: endTime.toISOString(),
+                  startLocation: { city: origin.city, code: origin.code, airport: origin.airport },
+                  endLocation: { city: destination.city, code: destination.code, airport: destination.airport },
+                  startTimezone: origin.tz,
+                  endTimezone: destination.tz,
+                  status: status,
+                }];
+              }
+            }
+          } catch (fallbackErr) {
+            console.error('Fallback fetch failed', fallbackErr);
+          }
+        }
+
         setFlights(data);
         setHasSearched(true);
       } catch (error) {
